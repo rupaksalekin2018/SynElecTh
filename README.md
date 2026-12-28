@@ -2,7 +2,7 @@
 
 SynElecTh has three separate datasets with hourly electricity readings from homes in Belgium, Spain and Uruguay. The readings are real. The theft is synthetic.
 The three datasets have 100,218 homes and 1.54 billion hourly readings. Each meter, each day and each hour has a label.
-The GitHub repository has the code, the metadata, the results of the checks and the results of the baseline models. The zip file of each dataset also has the CSV files.
+The GitHub repository has the code, the metadata, the results of the checks and the results of the baseline models. The zip file of SynElecTh also has the CSV files.
 
 Authors:
 
@@ -88,8 +88,7 @@ SynElecTh/
 ```
 
 The original files are very large and have their own licences. Thus, we give their download pages and not the files.
-The GitHub repository does not have the folders `standardized` and `variants`, because they are too large. The zip file of each dataset has them. You can also make them again with the steps below.
-A zip file has only one dataset in the folder `sources`.
+The GitHub repository does not have the folders `standardized` and `variants`, because they are too large. The zip file of SynElecTh has them. You can also make them again with the steps below.
 
 ## How to repeat the work
 
@@ -156,18 +155,23 @@ We did this test on 25 December 2026. We used a new copy of the code from GitHub
 | load_data.py | Reads a variant for the training |
 | train_ml.py, train_dl.py | Train the two baseline models |
 | results.py | Calculates the scores |
-| make_zip.py | Makes one zip file with one dataset and the code |
+| make_zip.py | Makes one zip file with the three datasets and the code |
 | test_theft_models.py | Has small tests of the code. Run `pytest` |
 
 ## Licences
 
+The parts of this work have different licences. Obey the licence of each part that you use.
+
 | Part | Licence |
 | --- | --- |
-| Fluvius_Belgium and ECD_UY_Uruguay: labels and text | CC BY 4.0 |
-| GoiEner_Spain: data, labels and text | CC BY-SA 4.0 |
-| Code | MIT (file `LICENSE`) |
+| `sources/Fluvius_Belgium` | Labels and text: CC BY 4.0. Readings: Fluvius open data licence |
+| `sources/GoiEner_Spain` | Data, labels and text: CC BY-SA 4.0 (file `LICENSE.txt` in this folder) |
+| `sources/ECD_UY_Uruguay` | Labels and text: CC BY 4.0. Readings: CC0 |
+| `metadata` and `README.md` | CC BY 4.0 |
+| `code` | MIT (file `LICENSE`) |
 
-Section 7 of each dataset README gives the licence of the source.
+If you change the Spanish dataset and give it to other persons, use the licence CC BY-SA 4.0 again.
+Section 7 of each dataset README gives the details.
 
 ## Citation
 

@@ -1,32 +1,26 @@
-"""Put one source, its variants and the code in one zip file for publication.
+"""Put the three datasets and the code in one zip file for publication.
 
-Example:  python make_zip.py fluvius
+Example:  python make_zip.py
 """
 
-import argparse
 import zipfile
 from pathlib import Path
 
-from settings import FOLDERS, OUT, dataset_folder
+from settings import OUT
 
 ROOT = "SynElecTh"             # name of the folder in the zip file
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=FOLDERS)
-    name = parser.parse_args().name
-
-    other_sources = {f"prepare_{other}.py" for other in FOLDERS if other != name}
     paths = [OUT / name for name in ("README.md", "LICENSE", "CITATION.cff")]
-    for folder in (OUT / "metadata", OUT / "code", dataset_folder(name)):
-        paths += [path for path in sorted(folder.rglob("*"))
-                  if path.is_file() and path.name not in other_sources
-                  and not path.name.startswith(".") and path.suffix != ".pyc"]
+    for part in ("metadata", "sources", "code"):
+        paths += [path for path in sorted((OUT / part).rglob("*"))
+                  if path.is_file() and path.suffix != ".pyc"
+                  and not path.name.startswith(".")]
 
-    folder = OUT.parent / "SynElecTh_upload"
-    folder.mkdir(exist_ok=True)
-    target = folder / f"{ROOT}_{FOLDERS[name]}.zip"
+    upload = OUT.parent / "SynElecTh_upload"
+    upload.mkdir(exist_ok=True)
+    target = upload / f"{ROOT}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in paths:
             archive.write(path, Path(ROOT) / path.relative_to(OUT))
