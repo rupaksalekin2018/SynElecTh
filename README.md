@@ -1,8 +1,18 @@
-# Hourly Electricity Theft Datasets from Belgium, Spain and Uruguay with Synthetic Labels
+# Synthetic Electricity Theft Detection Dataset (SynElecTh)
 
-This work has three separate datasets, one for each country. The short name of the work is SynElecTh.
+SynElecTh has three separate datasets with hourly electricity readings from homes in Belgium, Spain and Uruguay. The readings are real. The theft is synthetic.
+The three datasets have 100,218 homes and 1.54 billion hourly readings. Each meter, each day and each hour has a label.
+This repository has the code, the metadata, the results of the checks and the results of the baseline models.
+
+Authors:
+
+- Siraj Us Salekin, Department of Computer Science, University of Oulu, Finland
+- Md Habib Ullah, Department of Electrical Engineering, Penn State Harrisburg, USA
+
+## Datasets
+
 Each dataset has 16 variants. A variant has theft in 1%, 2%, 5%, 10%, 15%, 20%, 25% or 30% of the meters. The 12 theft classes have equal shares (uniform) or unequal shares (nonuniform).
-Each dataset has its own README file with the full methodology. You can use its text in a paper or in a data record.
+Each dataset has its own README file with the full methodology.
 
 | Folder | Source | File with all meters | Meters | First day | Last day |
 | --- | --- | --- | --- | --- | --- |
@@ -47,7 +57,8 @@ The selection removed meters with less than one year of readings, many empty hou
 ```
 SynElecTh/
   README.md                       this file
-  PUBLISH.md                      text and steps for the publication (only on GitHub)
+  LICENSE                         licence of the code
+  CITATION.cff                    how to cite this work
   metadata/
     source_catalog.csv            the three sources and their licences
     class_definitions.csv         the 12 theft classes and their equations
@@ -70,16 +81,15 @@ SynElecTh/
           nonuniform/             the same four files
         fraud_02pct/ to fraud_30pct/   the same two folders
       quality_report/             results of the checks, checksums
-      baseline_results/           results of the two test models
+      baseline_results/           results of the baseline models
     GoiEner_Spain/                the same structure
     ECD_UY_Uruguay/               the same structure
   code/                           Python code
 ```
 
 The original files are very large and have their own licences. Thus, we give their download pages and not the files.
-GitHub does not have the folders `standardized` and `variants`, because they are too large.
-Two more folders are only on our computer: `upload` has the zip files, and `work` has temporary arrays.
-The datasets are not published yet. You can make the CSV files with the steps below.
+This repository does not have the folders `standardized` and `variants`, because they are too large for GitHub. The steps below make them again.
+We will add the link to the full data files here after their publication.
 
 ## How to repeat the work
 
@@ -88,8 +98,8 @@ You need Python 3.12 and a computer with 16 GB of memory.
 1. Get the code:
 
 ```
-git clone https://github.com/rupaksalekin2018/Habib_Bhai_dataset_creation.git
-cd Habib_Bhai_dataset_creation/code
+git clone https://github.com/rupaksalekin2018/SynElecTh.git
+cd SynElecTh/code
 pip install -r requirements.txt
 ```
 
@@ -121,6 +131,7 @@ You can do one dataset only. It is not necessary to get the source files of the 
 | uruguay | 24 GB | 30 GB | 54 minutes |
 
 "New files" is the total size of the dataset and the temporary arrays at the end of the run. Keep more free disk space than this size.
+The scripts put the temporary arrays in the folder `SynElecTh_work`. This folder is beside the folder `SynElecTh`.
 We measured the time and the size on 25 December 2026. We used a Mac with 16 GB of memory and an external drive.
 The command makes the CSV files again. It then compares them with the published checksums. It must show "identical" for each file.
 
@@ -143,9 +154,9 @@ We did this test on 25 December 2026. We used a new copy of the code from GitHub
 | make_metadata.py | Writes the tables in the metadata folders |
 | checksums.py | Compares the CSV files with the published files |
 | load_data.py | Reads a variant for the training |
-| train_ml.py, train_dl.py | Train the two test models |
+| train_ml.py, train_dl.py | Train the two baseline models |
 | results.py | Calculates the scores |
-| make_zip.py | Makes the zip file for the publication |
+| make_zip.py | Makes one zip file with one dataset and the code |
 | test_theft_models.py | Has small tests of the code. Run `pytest` |
 
 ## Licences
@@ -154,13 +165,13 @@ We did this test on 25 December 2026. We used a new copy of the code from GitHub
 | --- | --- |
 | Fluvius_Belgium and ECD_UY_Uruguay: labels and text | CC BY 4.0 |
 | GoiEner_Spain: data, labels and text | CC BY-SA 4.0 |
-| Code | MIT |
+| Code | MIT (file `LICENSE`) |
 
 Section 7 of each dataset README gives the licence of the source.
 
-## Open point
+## Citation
 
-Add the names of the authors and their institution before you publish the datasets. Write the names in `code/LICENSE`, in `sources/GoiEner_Spain/LICENSE.txt` and in the data records.
+Use the file `CITATION.cff`. On the GitHub page, select "Cite this repository". Also cite the source of the readings. Each dataset README gives this source.
 
 ## Comparison with the SGCC dataset
 

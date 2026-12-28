@@ -1,6 +1,7 @@
 # Hourly electricity theft dataset from homes in Uruguay (ECD-UY, synthetic labels)
 
-This dataset is one of three datasets in this work: "Hourly Electricity Theft Datasets from Belgium, Spain and Uruguay with Synthetic Labels".
+This dataset is one of the three datasets of the Synthetic Electricity Theft Detection Dataset (SynElecTh).
+Authors: Siraj Us Salekin and Md Habib Ullah.
 
 ## Summary
 
@@ -275,6 +276,8 @@ We used one random seed. A different seed can change the scores by some hundredt
 ```
 SynElecTh/
   README.md                       description of the full work
+  LICENSE                         licence of the code
+  CITATION.cff                    how to cite this work
   metadata/                       sources, classes, class shares, summary of all variants
   sources/
     ECD_UY_Uruguay/
@@ -288,7 +291,7 @@ SynElecTh/
           nonuniform/
         fraud_02pct/ to fraud_30pct/   the same two folders
       quality_report/             results of the checks, checksums
-      baseline_results/           results of the two models
+      baseline_results/           results of the baseline models
   code/                           Python code
 ```
 

@@ -6,7 +6,7 @@ from pathlib import Path
 RAW = Path(__file__).resolve().parents[2]
 
 OUT = Path(__file__).resolve().parents[1]      # folder that holds the code folder
-WORK = OUT / "work"                            # folder for temporary arrays
+WORK = OUT.parent / "SynElecTh_work"           # folder for temporary arrays
 
 FOLDERS = {"fluvius": "Fluvius_Belgium", "goiener": "GoiEner_Spain",
            "uruguay": "ECD_UY_Uruguay"}

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code or the datasets, please cite this work."
+title: "Synthetic Electricity Theft Detection Dataset (SynElecTh)"
+abstract: >-
+  Code and metadata for hourly smart meter data from Belgium, Spain and
+  Uruguay with 12 classes of synthetic electricity theft.
+type: software
+authors:
+  - family-names: Salekin
+    given-names: "Siraj Us"
+    affiliation: "Department of Computer Science, University of Oulu, Finland"
+  - family-names: Ullah
+    given-names: "Md Habib"
+    affiliation: "Department of Electrical Engineering, Penn State Harrisburg, USA"
+keywords:
+  - electricity theft
+  - non-technical losses
+  - smart meter
+  - synthetic data
+  - anomaly detection
+  - time series
+license: MIT
+repository-code: "https://github.com/rupaksalekin2018/SynElecTh"

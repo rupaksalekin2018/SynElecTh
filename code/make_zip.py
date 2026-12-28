@@ -18,14 +18,15 @@ def main():
     name = parser.parse_args().name
 
     other_sources = {f"prepare_{other}.py" for other in FOLDERS if other != name}
-    paths = [OUT / "README.md"]
+    paths = [OUT / name for name in ("README.md", "LICENSE", "CITATION.cff")]
     for folder in (OUT / "metadata", OUT / "code", dataset_folder(name)):
         paths += [path for path in sorted(folder.rglob("*"))
                   if path.is_file() and path.name not in other_sources
                   and not path.name.startswith(".") and path.suffix != ".pyc"]
 
-    (OUT / "upload").mkdir(exist_ok=True)
-    target = OUT / "upload" / f"{ROOT}_{FOLDERS[name]}.zip"
+    folder = OUT.parent / "SynElecTh_upload"
+    folder.mkdir(exist_ok=True)
+    target = folder / f"{ROOT}_{FOLDERS[name]}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in paths:
             archive.write(path, Path(ROOT) / path.relative_to(OUT))

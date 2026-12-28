@@ -52,31 +52,28 @@ def predict(model, x, device):
     return torch.cat(parts).numpy()
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("name", choices=FOLDERS)
-    add_variant_options(parser)
-    options = parser.parse_args()
-    name = options.name
-    folder = variant_folder(name, options.rate, options.mix)
-    torch.manual_seed(SEED)
-    device = "cuda" if torch.cuda.is_available() else (
-        "mps" if torch.backends.mps.is_available() else "cpu")
+def train_network(x, classes, epochs, device, seed=SEED, weight=1, copies=1):
+    """Train the network and return the epoch with the best validation score.
 
-    x, classes = {}, {}
-    for split in ("train", "validation", "test"):
-        kwh, classes[split] = load_split(folder, split, TRAIN_METERS[name])
-        x[split] = scale(kwh)
+    weight: importance of a theft week in the loss (1: same as a normal week).
+    copies: how many times each year with theft is in the training data.
+    """
+    torch.manual_seed(seed)
     target = torch.from_numpy((classes["train"] > 0).astype(np.float32))
+    theft_years = torch.nonzero(target.any(dim=1)).squeeze(1)
+    years = torch.cat([torch.arange(len(target)), theft_years.repeat(copies - 1)])
 
     model = TheftNet().to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.002, weight_decay=0.01)
     loss_function = nn.BCEWithLogitsLoss()
+    if weight != 1:
+        loss_function.pos_weight = torch.tensor(float(weight), device=device)
 
     best_score, best_model = -1, None
-    for epoch in range(EPOCHS[name]):
+    for epoch in range(epochs):
         model.train()
-        for rows in torch.randperm(len(target)).split(64):
+        for part in torch.randperm(len(years)).split(64):
+            rows = years[part]
             optimizer.zero_grad()
             loss = loss_function(model(x["train"][rows].to(device)),
                                  target[rows].to(device))
@@ -90,9 +87,34 @@ def main():
             best_score, best_model = score, copy.deepcopy(model.state_dict())
 
     model.load_state_dict(best_model)
+    return model
+
+
+def find_device():
+    """Return the graphics processor if the computer has one."""
+    if torch.cuda.is_available():
+        return "cuda"
+    return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("name", choices=FOLDERS)
+    add_variant_options(parser)
+    options = parser.parse_args()
+    name = options.name
+    folder = variant_folder(name, options.rate, options.mix)
+    device = find_device()
+
+    x, classes = {}, {}
+    for split in ("train", "validation", "test"):
+        kwh, classes[split] = load_split(folder, split, TRAIN_METERS[name])
+        x[split] = scale(kwh)
+
+    model = train_network(x, classes, EPOCHS[name], device)
     scores = {split: predict(model, x[split], device).reshape(-1)
               for split in ("validation", "test")}
-    save_results(options, "convolutional_network", target.numel(),
+    save_results(options, "convolutional_network", classes["train"].size,
                  classes["validation"].reshape(-1), scores["validation"],
                  classes["test"].reshape(-1), scores["test"])
 
