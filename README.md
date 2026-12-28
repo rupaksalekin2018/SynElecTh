@@ -2,7 +2,7 @@
 
 SynElecTh has three separate datasets with hourly electricity readings from homes in Belgium, Spain and Uruguay. The readings are real. The theft is synthetic.
 The three datasets have 100,218 homes and 1.54 billion hourly readings. Each meter, each day and each hour has a label.
-This repository has the code, the metadata, the results of the checks and the results of the baseline models.
+The GitHub repository has the code, the metadata, the results of the checks and the results of the baseline models. The zip file of each dataset also has the CSV files.
 
 Authors:
 
@@ -88,8 +88,8 @@ SynElecTh/
 ```
 
 The original files are very large and have their own licences. Thus, we give their download pages and not the files.
-This repository does not have the folders `standardized` and `variants`, because they are too large for GitHub. The steps below make them again.
-We will add the link to the full data files here after their publication.
+The GitHub repository does not have the folders `standardized` and `variants`, because they are too large. The zip file of each dataset has them. You can also make them again with the steps below.
+A zip file has only one dataset in the folder `sources`.
 
 ## How to repeat the work
 
