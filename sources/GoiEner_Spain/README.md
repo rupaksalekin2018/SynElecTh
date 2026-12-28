@@ -285,6 +285,51 @@ We used the validation split to set the threshold. The table shows the results f
 A model that gives random scores has a ROC AUC of 0.5. Its average precision is equal to the share of weeks with theft (0.004).
 We used one random seed. A different seed can change the scores by some hundredths.
 
+### 1.13 Methods for the class imbalance
+
+Only 0.4% of the weeks have theft. We tested if common methods for such data give better results. We used the reference variant and the same weeks as in section 1.12.
+
+- **SMOTE [16]:** it makes new theft weeks between two theft weeks that are near. We used five neighbours. The setting is the number of theft weeks for one normal week.
+- **Undersampling:** it removes normal weeks at random. The setting is the number of normal weeks for one theft week.
+- **Class weight:** a theft week has more importance in the training. The setting is its weight.
+- **Oversampling:** it repeats the years with theft. The setting is the number of copies. We used it only for the convolutional network.
+
+These methods changed only the training split. The validation and test splits have no synthetic weeks from SMOTE and no removed weeks. The average precision of the validation split selected each setting. The validation split also set the threshold. We then used the test split. We trained each selected model three times with different random seeds.
+
+We also tested gradient boosting with more features. The input is then 175 numbers for each week. They also describe the separate days of the week, the weeks of the same season, and the week before and after. The script `code/better_features.py` makes them. We knew the theft equations when we selected these features. Thus, the results can be too good for a type of theft that is not in this dataset.
+
+The table shows the mean results for the test split. The number in parentheses is the standard deviation of F1.
+
+| Model | Method | Setting | ROC AUC | Average precision | F1 | Precision | Recall |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Gradient boosting | none | - | 0.885 | 0.340 | 0.389 (0.003) | 0.593 | 0.290 |
+| Gradient boosting | SMOTE | 0.01 | 0.885 | 0.329 | 0.377 (0.007) | 0.557 | 0.286 |
+| Gradient boosting | undersampling | 100 | 0.883 | 0.344 | 0.392 (0.003) | 0.557 | 0.303 |
+| Gradient boosting | class weight | 30 | 0.886 | 0.339 | 0.374 (0.004) | 0.579 | 0.277 |
+| Gradient boosting with more features | none | - | 0.958 | 0.646 | 0.636 (0.002) | 0.736 | 0.561 |
+| Gradient boosting with more features | SMOTE | 0.01 | 0.955 | 0.637 | 0.628 (0.001) | 0.774 | 0.529 |
+| Gradient boosting with more features | undersampling | 50 | 0.959 | 0.648 | 0.642 (0.002) | 0.774 | 0.549 |
+| Gradient boosting with more features | class weight | 10 | 0.960 | 0.653 | 0.647 (0.002) | 0.798 | 0.545 |
+| Convolutional network | none | - | 0.921 | 0.481 | 0.505 (0.010) | 0.588 | 0.442 |
+| Convolutional network | class weight | 3 | 0.922 | 0.482 | 0.508 (0.012) | 0.617 | 0.432 |
+| Convolutional network | oversampling | 3 | 0.911 | 0.450 | 0.479 (0.007) | 0.545 | 0.429 |
+
+- SMOTE did not improve the F1 score of gradient boosting.
+- More features gave the largest improvement. The F1 score changed from 0.39 to 0.64.
+- With more features, the model found 80% or more of the weeks of classes 2, 9 and 12. It found less than 20% of the weeks of classes 4 and 11.
+
+Gradient boosting without a random method can give the same result for each seed. Its standard deviation is then 0.
+
+We also calculated one score for each year of a home. It is the highest score of its 52 weeks. This is a different task, because 9% of these years have theft. Do not compare this table with the table for weeks. The models have no method for the imbalance:
+
+| Model | ROC AUC | Average precision | F1 | Precision | Recall |
+| --- | --- | --- | --- | --- | --- |
+| Gradient boosting | 0.786 | 0.459 | 0.432 | 0.607 | 0.336 |
+| Gradient boosting with more features | 0.880 | 0.705 | 0.658 | 0.722 | 0.605 |
+| Convolutional network | 0.812 | 0.547 | 0.516 | 0.555 | 0.484 |
+
+The files `imbalance_settings.csv`, `imbalance_weeks.csv` and `imbalance_years.csv` in `baseline_results` give all the results. To repeat this test, run `python compare_methods.py goiener` in the code folder. It can take some hours.
+
 ## 2. Data records
 
 ```
@@ -471,3 +516,4 @@ This dataset has the licence CC BY-SA 4.0. This includes the data, the labels an
 13. Xia, Xiao, Liang, Cui. Detection methods in smart meters for electricity thefts: a survey. Proceedings of the IEEE, 2022. [doi.org/10.1109/JPROC.2021.3139754](https://doi.org/10.1109/JPROC.2021.3139754)
 14. Quesada Granja, Borges Hernández, Astigarraga, Merveille. GoiEner smart meters data (Version 1), 2022. [doi.org/10.5281/zenodo.7362094](https://doi.org/10.5281/zenodo.7362094)
 15. Quesada, Astigarraga, Merveille, Borges. An electricity smart meter dataset of Spanish households: insights into consumption patterns. Scientific Data, 2024. [doi.org/10.1038/s41597-023-02846-0](https://doi.org/10.1038/s41597-023-02846-0)
+16. Chawla, Bowyer, Hall, Kegelmeyer. SMOTE: synthetic minority over-sampling technique. Journal of Artificial Intelligence Research, 2002. [doi.org/10.1613/jair.953](https://doi.org/10.1613/jair.953)

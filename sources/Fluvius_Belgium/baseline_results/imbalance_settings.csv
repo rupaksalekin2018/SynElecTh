@@ -1,0 +1,41 @@
+model,method,setting,validation_average_precision
+gradient boosting,none,0.0,0.194
+gradient boosting,SMOTE,0.01,0.157
+gradient boosting,SMOTE,0.03,0.139
+gradient boosting,SMOTE,0.1,0.144
+gradient boosting,SMOTE,0.3,0.168
+gradient boosting,SMOTE,1.0,0.132
+gradient boosting,undersampling,100.0,0.194
+gradient boosting,undersampling,50.0,0.169
+gradient boosting,undersampling,20.0,0.147
+gradient boosting,undersampling,10.0,0.16
+gradient boosting,undersampling,5.0,0.11
+gradient boosting,undersampling,1.0,0.026
+gradient boosting,class weight,3.0,0.205
+gradient boosting,class weight,10.0,0.17
+gradient boosting,class weight,30.0,0.204
+gradient boosting,class weight,100.0,0.173
+gradient boosting,class weight,300.0,0.202
+gradient boosting with more features,none,0.0,0.468
+gradient boosting with more features,SMOTE,0.01,0.494
+gradient boosting with more features,SMOTE,0.03,0.484
+gradient boosting with more features,SMOTE,0.1,0.458
+gradient boosting with more features,SMOTE,0.3,0.462
+gradient boosting with more features,SMOTE,1.0,0.449
+gradient boosting with more features,undersampling,100.0,0.456
+gradient boosting with more features,undersampling,50.0,0.448
+gradient boosting with more features,undersampling,20.0,0.419
+gradient boosting with more features,undersampling,10.0,0.374
+gradient boosting with more features,undersampling,5.0,0.367
+gradient boosting with more features,undersampling,1.0,0.21
+gradient boosting with more features,class weight,3.0,0.482
+gradient boosting with more features,class weight,10.0,0.479
+gradient boosting with more features,class weight,30.0,0.475
+gradient boosting with more features,class weight,100.0,0.472
+gradient boosting with more features,class weight,300.0,0.475
+convolutional network,none,0.0,0.084
+convolutional network,class weight,3.0,0.055
+convolutional network,class weight,10.0,0.082
+convolutional network,class weight,100.0,0.071
+convolutional network,oversampling,3.0,0.066
+convolutional network,oversampling,10.0,0.068

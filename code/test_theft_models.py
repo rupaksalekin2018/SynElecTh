@@ -4,6 +4,8 @@ import numpy as np
 import polars as pl
 import pytest
 
+from balance import smote, undersample
+from better_features import make_better_features
 from common import fill_gaps, is_light, longest_part
 from make_dataset import (add_theft, change_classes, choose_classes, choose_splits,
                           has_effect, is_flat, possible_starts, split_years)
@@ -187,3 +189,23 @@ def test_theft_days_replace_the_true_days():
     assert table["h00"].to_list() == [1.0, 0.5, 3.0]
     assert table["theft_class"].to_list() == [0, 4, 0]
     assert table["y23"].to_list() == [0, 1, 0]
+
+
+def test_smote_and_undersampling_give_the_correct_shares():
+    rng = np.random.default_rng(1)
+    features = rng.random((2000, 5), dtype=np.float32)
+    theft = np.arange(2000) < 40
+    features[theft] += 10
+    more, labels = smote(features, theft, 0.5, rng)
+    assert labels.sum() == 980 and (~labels).sum() == 1960
+    assert np.array_equal(more[:2000], features)            # the old weeks stay
+    assert more[labels].min() >= 10 and more[labels].max() <= 11
+    fewer, labels = undersample(features, theft, 10, rng)
+    assert labels.sum() == 40 and (~labels).sum() == 400 and len(fewer) == 440
+
+
+def test_better_features_use_one_home_only():
+    kwh = np.random.default_rng(1).random((3, 364, 24), dtype=np.float32)
+    features = make_better_features(kwh)
+    assert features.shape[0] == 3 * 52 and np.isfinite(features).all()
+    assert np.allclose(make_better_features(kwh[1:2]), features[52:104], atol=1e-4)

@@ -155,6 +155,9 @@ We did this test on 25 December 2026. We used a new copy of the code from GitHub
 | load_data.py | Reads a variant for the training |
 | train_ml.py, train_dl.py | Train the two baseline models |
 | results.py | Calculates the scores |
+| compare_methods.py | Compares SMOTE and other methods for the class imbalance. It is not a step of run.py |
+| balance.py | Has SMOTE, undersampling and the class weights |
+| better_features.py | Makes more features for the gradient boosting model |
 | make_zip.py | Makes one zip file with the three datasets and the code |
 | test_theft_models.py | Has small tests of the code. Run `pytest` |
 

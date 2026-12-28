@@ -1,0 +1,12 @@
+model,method,setting,ROC AUC,average precision,F1,precision,recall,ROC AUC deviation,average precision deviation,F1 deviation,precision deviation,recall deviation
+gradient boosting,none,0.0,0.786,0.459,0.432,0.607,0.336,0.004,0.001,0.001,0.021,0.006
+gradient boosting,SMOTE,0.01,0.775,0.448,0.426,0.567,0.342,0.003,0.006,0.009,0.016,0.018
+gradient boosting,undersampling,100.0,0.78,0.46,0.444,0.55,0.372,0.002,0.001,0.003,0.005,0.007
+gradient boosting,class weight,30.0,0.778,0.457,0.433,0.516,0.376,0.003,0.004,0.004,0.047,0.031
+gradient boosting with more features,none,0.0,0.88,0.705,0.658,0.722,0.605,0.001,0.003,0.005,0.006,0.01
+gradient boosting with more features,SMOTE,0.01,0.879,0.701,0.657,0.751,0.584,0.001,0.003,0.006,0.026,0.012
+gradient boosting with more features,undersampling,50.0,0.882,0.707,0.664,0.763,0.589,0.002,0.002,0.003,0.041,0.025
+gradient boosting with more features,class weight,10.0,0.88,0.709,0.662,0.775,0.579,0.001,0.002,0.003,0.046,0.022
+convolutional network,none,0.0,0.812,0.547,0.516,0.555,0.484,0.002,0.007,0.004,0.043,0.026
+convolutional network,class weight,3.0,0.813,0.55,0.516,0.574,0.473,0.006,0.006,0.01,0.043,0.043
+convolutional network,oversampling,3.0,0.801,0.53,0.494,0.534,0.468,0.013,0.013,0.016,0.09,0.039
